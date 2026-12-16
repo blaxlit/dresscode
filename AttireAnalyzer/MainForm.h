@@ -30,11 +30,9 @@ namespace AttireAnalyzer {
 			cap = new cv::VideoCapture();
 			roiRect = new cv::Rect();
 			dragging = false;
-			isVideo = false;
 			tick = 0;
 
 			this->btnOpenImage->Click += gcnew System::EventHandler(this, &MainForm::btnOpenImage_Click);
-			this->btnOpenVideo->Click += gcnew System::EventHandler(this, &MainForm::btnOpenVideo_Click);
 			this->btnWebcam->Click += gcnew System::EventHandler(this, &MainForm::btnWebcam_Click);
 			this->btnClearRoi->Click += gcnew System::EventHandler(this, &MainForm::btnClearRoi_Click);
 			this->btnOpenDetail->Click += gcnew System::EventHandler(this, &MainForm::btnOpenDetail_Click);
@@ -51,7 +49,6 @@ namespace AttireAnalyzer {
 	private: System::Windows::Forms::Panel^ panelColor;
 	private: System::Windows::Forms::Panel^ pnlSidebar;
 	private: System::Windows::Forms::Button^ btnOpenImage;
-	private: System::Windows::Forms::Button^ btnOpenVideo;
 	private: System::Windows::Forms::Button^ btnWebcam;
 	private: System::Windows::Forms::Button^ btnClearRoi;
 	private: System::Windows::Forms::Button^ btnOpenDetail;
@@ -76,7 +73,6 @@ namespace AttireAnalyzer {
 			   this->panelColor = (gcnew System::Windows::Forms::Panel());
 			   this->lblColorTitle = (gcnew System::Windows::Forms::Label());
 			   this->btnWebcam = (gcnew System::Windows::Forms::Button());
-			   this->btnOpenVideo = (gcnew System::Windows::Forms::Button());
 			   this->btnOpenImage = (gcnew System::Windows::Forms::Button());
 			   this->lblSourceTitle = (gcnew System::Windows::Forms::Label());
 			   this->timerCam = (gcnew System::Windows::Forms::Timer(this->components));
@@ -111,7 +107,7 @@ namespace AttireAnalyzer {
 			   this->lblResult->Padding = System::Windows::Forms::Padding(14, 0, 14, 0);
 			   this->lblResult->Size = System::Drawing::Size(976, 46);
 			   this->lblResult->TabIndex = 1;
-			   this->lblResult->Text = L"พร้อมวิเคราะห์ — เลือกภาพ / วิดีโอ / กล้อง ทางขวา แล้วลากเมาส์ครอบบริเวณเสื้อผ้า";
+			   this->lblResult->Text = L"พร้อมวิเคราะห์ — เลือกภาพ หรือ กล้อง ทางขวา แล้วลากเมาส์ครอบบริเวณเสื้อผ้า";
 			   this->lblResult->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
 			   // 
 			   // pnlSidebar
@@ -127,7 +123,6 @@ namespace AttireAnalyzer {
 			   this->pnlSidebar->Controls->Add(this->panelColor);
 			   this->pnlSidebar->Controls->Add(this->lblColorTitle);
 			   this->pnlSidebar->Controls->Add(this->btnWebcam);
-			   this->pnlSidebar->Controls->Add(this->btnOpenVideo);
 			   this->pnlSidebar->Controls->Add(this->btnOpenImage);
 			   this->pnlSidebar->Controls->Add(this->lblSourceTitle);
 			   this->pnlSidebar->Location = System::Drawing::Point(768, 14);
@@ -154,24 +149,10 @@ namespace AttireAnalyzer {
 			   this->btnOpenImage->ForeColor = System::Drawing::Color::White;
 			   this->btnOpenImage->Location = System::Drawing::Point(14, 42);
 			   this->btnOpenImage->Name = L"btnOpenImage";
-			   this->btnOpenImage->Size = System::Drawing::Size(192, 38);
+			   this->btnOpenImage->Size = System::Drawing::Size(192, 40);
 			   this->btnOpenImage->TabIndex = 0;
 			   this->btnOpenImage->Text = L"เปิดภาพ (Image)";
 			   this->btnOpenImage->UseVisualStyleBackColor = false;
-			   // 
-			   // btnOpenVideo
-			   // 
-			   this->btnOpenVideo->BackColor = System::Drawing::Color::FromArgb(241, 245, 249);
-			   this->btnOpenVideo->FlatAppearance->BorderColor = System::Drawing::Color::FromArgb(203, 213, 225);
-			   this->btnOpenVideo->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			   this->btnOpenVideo->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.5F));
-			   this->btnOpenVideo->ForeColor = System::Drawing::Color::FromArgb(30, 41, 59);
-			   this->btnOpenVideo->Location = System::Drawing::Point(14, 88);
-			   this->btnOpenVideo->Name = L"btnOpenVideo";
-			   this->btnOpenVideo->Size = System::Drawing::Size(192, 36);
-			   this->btnOpenVideo->TabIndex = 1;
-			   this->btnOpenVideo->Text = L"เปิดวิดีโอ (Video)";
-			   this->btnOpenVideo->UseVisualStyleBackColor = false;
 			   // 
 			   // btnWebcam
 			   // 
@@ -180,10 +161,10 @@ namespace AttireAnalyzer {
 			   this->btnWebcam->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			   this->btnWebcam->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.5F));
 			   this->btnWebcam->ForeColor = System::Drawing::Color::FromArgb(30, 41, 59);
-			   this->btnWebcam->Location = System::Drawing::Point(14, 132);
+			   this->btnWebcam->Location = System::Drawing::Point(14, 90);
 			   this->btnWebcam->Name = L"btnWebcam";
-			   this->btnWebcam->Size = System::Drawing::Size(192, 36);
-			   this->btnWebcam->TabIndex = 2;
+			   this->btnWebcam->Size = System::Drawing::Size(192, 40);
+			   this->btnWebcam->TabIndex = 1;
 			   this->btnWebcam->Text = L"เปิดกล้อง (Webcam)";
 			   this->btnWebcam->UseVisualStyleBackColor = false;
 			   // 
@@ -192,7 +173,7 @@ namespace AttireAnalyzer {
 			   this->lblColorTitle->AutoSize = true;
 			   this->lblColorTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.5F, System::Drawing::FontStyle::Bold));
 			   this->lblColorTitle->ForeColor = System::Drawing::Color::FromArgb(45, 50, 60);
-			   this->lblColorTitle->Location = System::Drawing::Point(14, 186);
+			   this->lblColorTitle->Location = System::Drawing::Point(14, 150);
 			   this->lblColorTitle->Name = L"lblColorTitle";
 			   this->lblColorTitle->Size = System::Drawing::Size(119, 21);
 			   this->lblColorTitle->Text = L"สีหลักที่ตรวจพบ";
@@ -201,16 +182,16 @@ namespace AttireAnalyzer {
 			   // 
 			   this->panelColor->BackColor = System::Drawing::Color::FromArgb(226, 232, 240);
 			   this->panelColor->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			   this->panelColor->Location = System::Drawing::Point(14, 214);
+			   this->panelColor->Location = System::Drawing::Point(14, 178);
 			   this->panelColor->Name = L"panelColor";
-			   this->panelColor->Size = System::Drawing::Size(192, 64);
+			   this->panelColor->Size = System::Drawing::Size(192, 72);
 			   // 
 			   // lblToolsTitle
 			   // 
 			   this->lblToolsTitle->AutoSize = true;
 			   this->lblToolsTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.5F, System::Drawing::FontStyle::Bold));
 			   this->lblToolsTitle->ForeColor = System::Drawing::Color::FromArgb(45, 50, 60);
-			   this->lblToolsTitle->Location = System::Drawing::Point(14, 296);
+			   this->lblToolsTitle->Location = System::Drawing::Point(14, 268);
 			   this->lblToolsTitle->Name = L"lblToolsTitle";
 			   this->lblToolsTitle->Size = System::Drawing::Size(74, 21);
 			   this->lblToolsTitle->Text = L"เครื่องมือ";
@@ -221,10 +202,10 @@ namespace AttireAnalyzer {
 			   this->btnOpenDetail->FlatAppearance->BorderColor = System::Drawing::Color::FromArgb(203, 213, 225);
 			   this->btnOpenDetail->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			   this->btnOpenDetail->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.0F));
-			   this->btnOpenDetail->Location = System::Drawing::Point(14, 324);
+			   this->btnOpenDetail->Location = System::Drawing::Point(14, 296);
 			   this->btnOpenDetail->Name = L"btnOpenDetail";
-			   this->btnOpenDetail->Size = System::Drawing::Size(192, 34);
-			   this->btnOpenDetail->TabIndex = 3;
+			   this->btnOpenDetail->Size = System::Drawing::Size(192, 36);
+			   this->btnOpenDetail->TabIndex = 2;
 			   this->btnOpenDetail->Text = L"หน้าต่างปรับค่า / ประวัติ";
 			   this->btnOpenDetail->UseVisualStyleBackColor = false;
 			   // 
@@ -235,10 +216,10 @@ namespace AttireAnalyzer {
 			   this->btnClearRoi->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			   this->btnClearRoi->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.0F));
 			   this->btnClearRoi->ForeColor = System::Drawing::Color::FromArgb(185, 28, 28);
-			   this->btnClearRoi->Location = System::Drawing::Point(14, 366);
+			   this->btnClearRoi->Location = System::Drawing::Point(14, 340);
 			   this->btnClearRoi->Name = L"btnClearRoi";
-			   this->btnClearRoi->Size = System::Drawing::Size(192, 34);
-			   this->btnClearRoi->TabIndex = 4;
+			   this->btnClearRoi->Size = System::Drawing::Size(192, 36);
+			   this->btnClearRoi->TabIndex = 3;
 			   this->btnClearRoi->Text = L"ล้างกรอบ ROI";
 			   this->btnClearRoi->UseVisualStyleBackColor = false;
 			   // 
@@ -246,10 +227,10 @@ namespace AttireAnalyzer {
 			   // 
 			   this->lblHint->ForeColor = System::Drawing::Color::FromArgb(100, 116, 139);
 			   this->lblHint->Font = (gcnew System::Drawing::Font(L"Segoe UI", 8.75F));
-			   this->lblHint->Location = System::Drawing::Point(14, 414);
+			   this->lblHint->Location = System::Drawing::Point(14, 392);
 			   this->lblHint->Name = L"lblHint";
-			   this->lblHint->Size = System::Drawing::Size(192, 96);
-			   this->lblHint->Text = L"วิธีใช้:\r\n1. เลือกภาพ/วิดีโอ/กล้อง\r\n2. ลากเมาส์ครอบเฉพาะช่วงเสื้อ\r\n3. ปรับ Threshold ในหน้าต่างย่อย";
+			   this->lblHint->Size = System::Drawing::Size(192, 100);
+			   this->lblHint->Text = L"วิธีใช้:\r\n1. เลือกภาพ หรือ กล้อง\r\n2. ลากเมาส์ครอบเฉพาะช่วงเสื้อ\r\n3. ปรับ Threshold ในหน้าต่างย่อย";
 			   // 
 			   // timerCam
 			   // 
@@ -330,7 +311,7 @@ namespace AttireAnalyzer {
 			prm->satThresh = detail->SatThresh;
 			prm->cannyLow = detail->CannyLow;
 			prm->textureThresh = detail->TextureThresh;
-			RunAnalysis(false, true);   // อัปเดตผลในแถวล่าสุดแบบ real-time
+			RunAnalysis(false, true);
 		}
 
 	private:
@@ -338,7 +319,6 @@ namespace AttireAnalyzer {
 		cv::Rect* roiRect;
 		bool              dragging;
 		int               dragX0, dragY0, dragX1, dragY1;
-		bool              isVideo;
 		int               tick;
 
 		cv::Point ControlToImage(int cx, int cy)
@@ -373,7 +353,6 @@ namespace AttireAnalyzer {
 		void UpdateDisplayBitmap()
 		{
 			if (frame->empty()) return;
-			// ย่อภาพแสดงผลไม่เกิน 1280px เพื่อความลื่นไหล (ส่วน frame จริงยังเก็บความละเอียดเต็มสำหรับวิเคราะห์)
 			if (frame->cols > 1280) {
 				double scale = 1280.0 / frame->cols;
 				cv::resize(*frame, *displayFrame, cv::Size(), scale, scale, cv::INTER_LINEAR);
@@ -386,7 +365,6 @@ namespace AttireAnalyzer {
 			if (old != nullptr) delete old;
 		}
 
-		// วาดกรอบ ROI ด้วย GDI+ ทับบน pbMain โดยตรง -> ลื่น 60+ FPS ไม่ต้อง clone cv::Mat ตอนลากเมาส์
 		void pbMain_Paint(Object^ sender, PaintEventArgs^ e)
 		{
 			if (frame->empty()) return;
@@ -422,13 +400,6 @@ namespace AttireAnalyzer {
 			roiMat->release();
 		}
 
-		void StartTimer(double fps)
-		{
-			timerCam->Interval = (fps > 1) ? Math::Max(16, (int)(1000.0 / fps)) : 33;
-			tick = 0;
-			timerCam->Start();
-		}
-
 		void btnOpenImage_Click(Object^ sender, EventArgs^ e)
 		{
 			OpenFileDialog^ dlg = gcnew OpenFileDialog();
@@ -446,25 +417,9 @@ namespace AttireAnalyzer {
 			if (img.empty()) { MessageBox::Show(L"เปิดภาพไม่ได้"); return; }
 
 			ResetSource();
-			isVideo = false;
 			*frame = img;
 			UpdateDisplayBitmap();
 			pbMain->Invalidate();
-		}
-
-		void btnOpenVideo_Click(Object^ sender, EventArgs^ e)
-		{
-			OpenFileDialog^ dlg = gcnew OpenFileDialog();
-			dlg->Filter = L"Video|*.mp4;*.avi;*.mov;*.mkv";
-			if (dlg->ShowDialog() != System::Windows::Forms::DialogResult::OK) return;
-
-			ResetSource();
-			if (!cap->open(msclr::interop::marshal_as<std::string>(dlg->FileName))) {
-				MessageBox::Show(L"เปิดวิดีโอไม่ได้ (ลองย้ายไฟล์ไป path ภาษาอังกฤษ)");
-				return;
-			}
-			isVideo = true;
-			StartTimer(cap->get(cv::CAP_PROP_FPS));
 		}
 
 		void btnWebcam_Click(Object^ sender, EventArgs^ e)
@@ -474,8 +429,9 @@ namespace AttireAnalyzer {
 				MessageBox::Show(L"เปิดกล้องไม่ได้");
 				return;
 			}
-			isVideo = false;
-			StartTimer(30);
+			timerCam->Interval = 33;
+			tick = 0;
+			timerCam->Start();
 		}
 
 		void btnClearRoi_Click(Object^ sender, EventArgs^ e)
@@ -497,8 +453,7 @@ namespace AttireAnalyzer {
 		{
 			cv::Mat f;
 			if (!cap->read(f) || f.empty()) {
-				if (isVideo) cap->set(cv::CAP_PROP_POS_FRAMES, 0);
-				else         StopSource();
+				StopSource();
 				return;
 			}
 			*frame = f;
@@ -527,7 +482,7 @@ namespace AttireAnalyzer {
 			if (!dragging) return;
 			cv::Point p = ControlToImage(e->X, e->Y);
 			dragX1 = p.x; dragY1 = p.y;
-			pbMain->Invalidate();   // วาดเส้นประทันทีแบบไม่กระตุก
+			pbMain->Invalidate();
 		}
 
 		void pbMain_MouseUp(Object^ sender, MouseEventArgs^ e)
